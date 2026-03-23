@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Predict Failure</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>🔧 Predict Machine Failure</h1>
+
+        <form id="failureForm" class="form-container">
+            <label>Machine Type</label>
+            <select id="type">
+                <option value="L">Low Quality</option>
+                <option value="M">Medium Quality</option>
+                <option value="H">High Quality</option>
+            </select>
+
+            <label>Air Temperature (K)</label>
+            <input type="number" id="air_temp" required>
+
+            <label>Process Temperature (K)</label>
+            <input type="number" id="process_temp" required>
+
+            <label>Rotational Speed (RPM)</label>
+            <input type="number" id="rot_speed" required>
+
+            <label>Torque (Nm)</label>
+            <input type="number" id="torque" required>
+
+            <label>Tool Wear (minutes)</label>
+            <input type="number" id="tool_wear" required>
+
+            <button type="button" id="predictFailureBtn">Predict</button>
+        </form>
+
+        <div id="result" class="result-box"></div>
+    </div>
+
+    <script src="index.js"></script>
+
+</body>
+</html>
