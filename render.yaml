@@ -1,0 +1,17 @@
+# Blueprint: use "New Blueprint" on Render and point at this file.
+# Or create a Web Service manually (see backend/README.md or steps below).
+services:
+  - type: web
+    name: predictive-maintenance-backend
+    runtime: python
+    # Repo root — do not set Render "Root Directory" to anything else if using this.
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: cd backend && uvicorn app:app --host 0.0.0.0 --port $PORT
+    plan: free
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: FAILURE_THRESHOLD
+        value: "0.35"
+      - key: CORS_ORIGINS
+        sync: false
